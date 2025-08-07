@@ -1,0 +1,71 @@
+repeat task.wait() until game:IsLoaded()
+
+-- Services
+local TeleportService = game:GetService("TeleportService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Destroy existing GUI if re-injected
+if game.CoreGui:FindFirstChild("JobIDJoinerUI") then
+    game.CoreGui.JobIDJoinerUI:Destroy()
+end
+
+-- Create UI
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+ScreenGui.Name = "JobIDJoinerUI"
+ScreenGui.ResetOnSpawn = false
+
+local Frame = Instance.new("Frame", ScreenGui)
+Frame.Size = UDim2.new(0, 250, 0, 140)
+Frame.Position = UDim2.new(0.5, -125, 0.4, 0)
+Frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Frame.BorderSizePixel = 0
+Frame.Active = true
+Frame.Draggable = true
+
+local Title = Instance.new("TextLabel", Frame)
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundTransparency = 1
+Title.Text = "🌱 Grow a Garden - Job ID Joiner"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 16
+
+local TextBox = Instance.new("TextBox", Frame)
+TextBox.PlaceholderText = "Paste Job ID here"
+TextBox.Size = UDim2.new(1, -20, 0, 30)
+TextBox.Position = UDim2.new(0, 10, 0, 40)
+TextBox.Text = ""
+TextBox.Font = Enum.Font.SourceSans
+TextBox.TextSize = 14
+TextBox.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+TextBox.TextColor3 = Color3.new(1, 1, 1)
+
+local JoinButton = Instance.new("TextButton", Frame)
+JoinButton.Text = "🌐 Join Server"
+JoinButton.Size = UDim2.new(1, -20, 0, 30)
+JoinButton.Position = UDim2.new(0, 10, 0, 80)
+JoinButton.Font = Enum.Font.SourceSansBold
+JoinButton.TextSize = 14
+JoinButton.BackgroundColor3 = Color3.fromRGB(40, 120, 40)
+JoinButton.TextColor3 = Color3.new(1, 1, 1)
+
+JoinButton.MouseButton1Click:Connect(function()
+	local jobId = TextBox.Text
+	if jobId and jobId ~= "" then
+		pcall(function()
+			TeleportService:TeleportToPlaceInstance(game.PlaceId, jobId, LocalPlayer)
+		end)
+	end
+end)
+
+-- Added credit
+local Credit = Instance.new("TextLabel", Frame)
+Credit.Size = UDim2.new(1, -10, 0, 15)
+Credit.Position = UDim2.new(0, 5, 1, -18)
+Credit.BackgroundTransparency = 1
+Credit.Text = "Made by Hasponix"
+Credit.TextColor3 = Color3.fromRGB(180, 180, 180)
+Credit.Font = Enum.Font.SourceSansItalic
+Credit.TextSize = 12
+Credit.TextXAlignment = Enum.TextXAlignment.Right
